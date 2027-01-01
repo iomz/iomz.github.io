@@ -53,8 +53,8 @@ function drawMap() {
   let previous = -Infinity;
   links.forEach((link, index) => {
     const y = Math.max(at(offsets[index]), previous + 21);
-    link.hidden = y > height - 10;
-    link.style.top = `${y - 10}px`;
+    link.hidden = y + 5 > height;
+    link.style.top = `${Math.min(y - 10, height - 20)}px`;
     if (index === active) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
     previous = y;

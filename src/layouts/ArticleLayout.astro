@@ -26,7 +26,7 @@ const contents = headings.filter((heading) => heading.depth <= top + 1);
       <svg id="article-map" aria-hidden="true"></svg>
       {sections.length > 0 && (
         <nav class="map-links" aria-label="Sections" lang="en">
-          {sections.map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}
+          {sections.map((heading) => <a href={`#${heading.slug}`} lang={lang}>{heading.text}</a>)}
         </nav>
       )}
     </aside>
