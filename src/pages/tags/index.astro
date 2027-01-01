@@ -9,8 +9,7 @@ const source = await getEntry('pages', 'tag-archive');
 ---
 
 <BaseLayout title={source?.data.title ?? 'Tags'}>
-  <section class="wrap archive">
-    <p class="eyebrow">Browse the journal</p>
+  <section class="inset archive">
     <h1>{source?.data.title ?? 'Tags'}</h1>
     <ul class="term-cloud" role="list">
       {terms.map((term) => (

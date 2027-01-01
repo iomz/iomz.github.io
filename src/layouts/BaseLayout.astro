@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import { navigation, site } from '../config';
 import '../styles/global.css';
 
@@ -11,7 +12,7 @@ interface Props {
 }
 
 const { title, description = site.description, lang = 'en', image, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} · ${site.title}` : site.title;
+const pageTitle = title ? `${title} | ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -21,6 +22,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.view = localStorage.getItem('view') === 'bench' ? 'bench' : 'signal';
+        document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      } catch {}
+    </script>
+    <Font cssVariable="--font-sans" preload={[{ weight: '700', style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--font-mono" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -38,22 +47,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="site-name" href="/">iomz<span>.github.io</span></a>
-        <nav aria-label="Primary navigation">
-          <ul role="list">
-            {navigation.map((item) => (
-              <li><a href={item.url} aria-current={Astro.url.pathname === item.url ? 'page' : undefined}>{item.label}</a></li>
-            ))}
-          </ul>
-        </nav>
+    <header class="site-header inset">
+      <a class="site-name" href="/">iomz</a>
+      <nav aria-label="Primary navigation">
+        <ul role="list">
+          {navigation.map((item) => (
+            <li><a href={item.url} aria-current={Astro.url.pathname === item.url ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="view-switch" role="group" aria-label="View">
+        <button type="button" data-set-view="signal" aria-pressed="true">Signal</button>
+        <button type="button" data-set-view="bench" aria-pressed="false">Bench</button>
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="site-footer">
-      <p>© {new Date().getUTCFullYear()} {site.author.name}</p>
-      <a href="/feed.xml">RSS</a>
+    <footer class="site-footer inset">
+      <p lang="ja">{site.author.bio}</p>
+      <div>
+        <button type="button" data-toggle-theme>Light theme</button>
+        <a href="/feed.xml">RSS</a>
+        <span>© {new Date().getUTCFullYear()} {site.author.name}</span>
+      </div>
     </footer>
+    <script>import '../scripts/view';</script>
   </body>
 </html>

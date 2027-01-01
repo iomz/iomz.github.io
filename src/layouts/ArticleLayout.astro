@@ -1,0 +1,43 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { site } from '../config';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: string;
+  headings: MarkdownHeading[];
+}
+
+const { title, description, lang = 'en', headings } = Astro.props;
+const shallowest = Math.min(...headings.map((heading) => heading.depth), 6);
+// A lone top heading makes a poor map, so use the level below it.
+const top = headings.filter((heading) => heading.depth === shallowest).length === 1 && headings.length > 1
+  ? Math.min(...headings.map((heading) => heading.depth).filter((depth) => depth > shallowest))
+  : shallowest;
+const contents = headings.filter((heading) => heading.depth <= top + 1);
+---
+
+<BaseLayout title={title} description={description} lang={lang}>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="article-page">
+    <aside aria-hidden="true"><svg id="article-map"></svg></aside>
+    <article>
+      <h1>{title}</h1>
+      <div class="byline" lang="en">
+        <img class="face" src={site.author.avatar} width="48" height="48" alt="" />
+        <div><b>{site.author.name}</b><slot name="meta" /></div>
+      </div>
+      {contents.length > 3 && (
+        <details class="contents">
+          <summary lang="en">Contents</summary>
+          <ul role="list">{contents.map((heading) => <li class:list={{ sub: heading.depth > top }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+        </details>
+      )}
+      <div class="body" data-top={top}><slot /></div>
+      <slot name="after" />
+    </article>
+  </div>
+</BaseLayout>
+<script>import '../scripts/article';</script>

@@ -1,0 +1,170 @@
+[
+  {
+    "name": "levitate",
+    "description": "Lifts local stdio MCP servers into remote AI app connectors for Claude, ChatGPT, and other MCP hosts.",
+    "url": "https://github.com/iomz/levitate",
+    "from": "2026-06-26",
+    "to": "2026-12-31",
+    "commits": 26
+  },
+  {
+    "name": "alter",
+    "description": "A local/private tool control plane for managed CLI plugins and MCP exposure.",
+    "url": "https://github.com/iomz/alter",
+    "from": "2026-06-13",
+    "to": "2026-08-12",
+    "commits": 21
+  },
+  {
+    "name": "tagstrak",
+    "description": "Modern Go stack for LLRP-based RFID, combining reusable protocol tooling, gosstrak middleware, and golemu reader emulation.",
+    "url": "https://github.com/iomz/tagstrak",
+    "from": "2026-08-19",
+    "to": "2026-10-27",
+    "commits": 130
+  },
+  {
+    "name": "kannabi",
+    "description": "Kannabi is a modern, deployable inventory system for giving physical things identity and presence wherever they are managed.",
+    "url": "https://github.com/iomz/kannabi",
+    "from": "2026-09-08",
+    "to": "2026-11-16",
+    "commits": 160
+  },
+  {
+    "name": "radikron",
+    "description": "Go-powered radiko.jp recorder – never let your favorite shows slip away.",
+    "url": "https://github.com/iomz/radikron",
+    "from": "2023-05-21",
+    "to": "2026-10-28",
+    "commits": 195
+  },
+  {
+    "name": "bibfuse",
+    "description": "A CLI tool to manage bibtex entries written in Go",
+    "url": "https://github.com/iomz/bibfuse",
+    "from": "2021-10-12",
+    "to": "2026-10-27",
+    "commits": 52
+  },
+  {
+    "name": "dl-myo",
+    "description": "Yet another MyoConnect alternative without dongles",
+    "url": "https://github.com/iomz/dl-myo",
+    "from": "2023-06-04",
+    "to": "2026-10-23",
+    "commits": 78
+  },
+  {
+    "name": "gyre-clone",
+    "description": "A clone of GYRE \"World Reflector\"",
+    "url": "https://github.com/iomz/gyre-clone",
+    "from": "2025-10-07",
+    "to": "2026-10-23",
+    "commits": 81
+  },
+  {
+    "name": "hito",
+    "description": "A fast and lightweight image browser and organizer built with Tauri 2.0.",
+    "url": "https://github.com/iomz/hito",
+    "from": "2025-11-16",
+    "to": "2025-11-27",
+    "commits": 84
+  },
+  {
+    "name": "TheClipboard",
+    "description": "A native macOS clipboard manager with instant search, favorites, and seamless paste.",
+    "url": "https://github.com/iomz/TheClipboard",
+    "from": "2026-09-29",
+    "to": "2026-12-21",
+    "commits": 32
+  },
+  {
+    "name": "Mihiraki",
+    "description": "A minimal native macOS reader for manga and comics: zip/cbz, rar/cbr, 7z/cb7 and image folders, shown as single pages or two-page spreads (見開き).",
+    "url": "https://github.com/iomz/Mihiraki",
+    "from": "2026-11-28",
+    "to": "2026-11-29",
+    "commits": 5
+  },
+  {
+    "name": "commute",
+    "description": "Personal transit optimizer using your own preferences instead of generic route planning.",
+    "url": "https://github.com/iomz/commute",
+    "from": "2026-08-06",
+    "to": "2026-08-07",
+    "commits": 1
+  },
+  {
+    "name": "docker-ros2-xarm",
+    "description": "A minimal docker image for ros2+xarm",
+    "url": "https://github.com/iomz/docker-ros2-xarm",
+    "from": "2023-06-18",
+    "to": "2023-06-28",
+    "commits": 18
+  },
+  {
+    "name": "dotfiles",
+    "description": "My dotfiles",
+    "url": "https://github.com/iomz/dotfiles",
+    "from": "2023-05-17",
+    "to": "2026-12-31",
+    "commits": 401
+  },
+  {
+    "name": "docker-gosstrak-demo",
+    "description": "A sample RFID simulation with golemu and gosstrak",
+    "url": "https://github.com/iomz/docker-gosstrak-demo",
+    "from": "2018-11-16",
+    "to": "2019-09-02",
+    "commits": 24
+  },
+  {
+    "name": "fluent-plugin-modbus",
+    "description": "ModBus plugin for fluentd",
+    "url": "https://github.com/iomz/fluent-plugin-modbus",
+    "from": "2012-10-18",
+    "to": "2013-07-26",
+    "commits": 34
+  },
+  {
+    "name": "DARSH",
+    "description": "Network Programming Assignment @SFC, 2011f",
+    "url": "https://github.com/iomz/DARSH",
+    "from": "2011-12-17",
+    "to": "2012-01-20",
+    "commits": 47
+  },
+  {
+    "name": "qkd-laser-experiment",
+    "description": "AQUA's demonstration in ORF2012",
+    "url": "https://github.com/iomz/qkd-laser-experiment",
+    "from": "2012-10-19",
+    "to": "2013-02-06",
+    "commits": 51
+  },
+  {
+    "name": "gyre-regeneration",
+    "description": "Regeneration of GYRE World Reflector",
+    "url": "https://github.com/iomz/gyre-regeneration",
+    "from": "2013-07-05",
+    "to": "2013-07-15",
+    "commits": 17
+  },
+  {
+    "name": "hearty-drinker",
+    "description": "For the alcohol resistance experiment to collect deviations in biological half-life",
+    "url": "https://github.com/iomz/hearty-drinker",
+    "from": "2015-01-29",
+    "to": "2018-03-14",
+    "commits": 25
+  },
+  {
+    "name": "gif-iot",
+    "description": "Device and SensorTag management portal for GIF 2015 Workshop",
+    "url": "https://github.com/iomz/gif-iot",
+    "from": "2015-02-21",
+    "to": "2018-03-14",
+    "commits": 23
+  }
+]

@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sortPosts } from '../../lib/posts';
+
+const posts = sortPosts(await getCollection('posts'));
+---
+
+<BaseLayout title="Posts">
+  <section class="inset archive">
+    <h1>Posts</h1>
+    <p>Browse by <a href="/categories/">category</a> or <a href="/tags/">tag</a>.</p>
+    <PostList posts={posts} />
+  </section>
+</BaseLayout>
