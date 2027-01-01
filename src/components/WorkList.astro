@@ -1,0 +1,23 @@
+---
+import type { TimelineEvent } from '../lib/timeline';
+
+interface Props { events: TimelineEvent[]; }
+const years = [...Map.groupBy(Astro.props.events.toReversed(), (event) => event.year)].sort(([a], [b]) => b - a);
+---
+
+{years.map(([year, events]) => (
+  <section class="year">
+    <h2>{year}</h2>
+    <ul role="list">
+      {events.map((event) => (
+        <li>
+          <div>
+            {event.url ? <a class="title" href={event.url} lang={event.lang}>{event.title}</a> : <span class="title" lang={event.lang}>{event.title}</span>}
+            {event.kind === 'Code' && event.detail && <p>{event.detail}</p>}
+          </div>
+          <span class={`kind f${event.channel}`}>{event.kind}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}

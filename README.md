@@ -47,6 +47,26 @@ locale: "en-US"
 Post dates and route slugs come from filenames.
 For example, `2026-08-19-example.md` builds as `/posts/example/`.
 
+## Timeline
+
+The home page timeline combines three sources:
+
+- Posts, from `src/content/posts/`.
+- Talks, research and education, read from the year sections in `src/content/pages/about.md`.
+- Code, from the snapshot in `src/data/repos.json`.
+
+Add a work below its `## YYYY` heading, with a label such as `[Talk]`, `[Paper]` or `[Lecture]`:
+
+```markdown
+[Lecture] **"Title"** at Venue
+
+- [Slides](https://example.com/slides.pdf)
+```
+
+Channels and the labels they accept are defined in `src/config.ts`.
+The build fails when a label belongs to no channel.
+Amplitude reflects post length, number of linked materials, or number of commits.
+
 ## Deployment
 
 Pushes to `main` run `.github/workflows/deploy.yml`.

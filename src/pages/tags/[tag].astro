@@ -18,8 +18,7 @@ const { term, posts } = Astro.props;
 ---
 
 <BaseLayout title={`Posts tagged ${term}`}>
-  <section class="wrap archive">
-    <p class="eyebrow">Tag</p>
+  <section class="inset archive">
     <h1>{term}</h1>
     <PostList posts={posts} />
   </section>

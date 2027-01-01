@@ -1,0 +1,14 @@
+---
+import type { TimelineEvent } from '../lib/timeline';
+
+interface Props { events: TimelineEvent[]; }
+const { events } = Astro.props;
+const data = JSON.stringify(events).replaceAll('<', '\\u003c');
+---
+
+<section class="chart" aria-label="Timeline">
+  <svg id="timeline" tabindex="0" role="slider" aria-label="Writing, work and code over time. Use the arrow keys." aria-valuemin="0" aria-valuemax={events.length - 1} aria-valuenow={events.length - 1}></svg>
+  <div id="readout" class="inset"></div>
+</section>
+<script is:inline type="application/json" id="timeline-data" set:html={data}></script>
+<script>import '../scripts/timeline';</script>

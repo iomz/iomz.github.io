@@ -1,0 +1,18 @@
+---
+import { site } from '../config';
+---
+
+<section class="intro inset">
+  <div>
+    <img class="face" src={site.author.avatar} width="112" height="112" alt="" />
+    <h1>{site.author.name}</h1>
+  </div>
+  <div>
+    <p class="question">{site.question}</p>
+    <p>{site.intro}</p>
+    <p>{site.away}</p>
+    <ul class="links" role="list">
+      {site.links.map((link) => <li><a href={link.url} rel={link.label === 'CV' ? undefined : 'me'}>{link.label}</a></li>)}
+    </ul>
+  </div>
+</section>

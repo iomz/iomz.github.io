@@ -14,7 +14,7 @@ const postSlugs = readdirSync(postsDir)
   .map((name) => name.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, ''));
 
 for (const path of [
-  'index.html', 'about/index.html', '404.html', 'categories/index.html', 'tags/index.html',
+  'index.html', 'about/index.html', 'posts/index.html', '404.html', 'categories/index.html', 'tags/index.html',
   'feed.xml', 'robots.txt', 'sitemap-index.xml',
   ...postSlugs.map((slug) => `posts/${slug}/index.html`),
 ]) assertFile(join(dist, path));
