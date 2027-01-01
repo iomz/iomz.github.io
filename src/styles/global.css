@@ -125,36 +125,26 @@ svg .f0 { fill: var(--c0); } svg .f1 { fill: var(--c1); } svg .f2 { fill: var(--
 .body table { display: block; overflow-x: auto; border-collapse: collapse; }
 .body :is(th, td) { padding: 0.45rem 0.7rem; border: 1px solid var(--line); text-align: left; }
 .body blockquote { margin-inline: 0; padding-left: 1.3rem; border-left: 1px solid var(--muted); color: var(--muted); }
+.badge { display: inline-block; margin-right: 0.35rem; padding: 0.1rem 0.55rem; border: 1px solid; border-radius: 4px; font-size: 0.85rem; font-weight: 500; line-height: 1.5; }
+.badge.f0 { color: var(--c0); } .badge.f1 { color: var(--c1); } .badge.f2 { color: var(--c2); } .badge.f3 { color: var(--c3); } .badge.f4 { color: var(--c4); }
 .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .post-nav a { font-weight: 500; line-height: 1.35; text-decoration: none; }
 .post-nav small { display: block; margin-bottom: 0.25rem; color: var(--muted); font-size: 0.95rem; font-weight: 400; }
 .post-nav a:last-child { text-align: right; }
-#progress { position: fixed; z-index: 5; inset: 0 0 auto; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 0; }
 
-/* Signal view: a reading column with code and images running wide. */
-:root:not([data-view='bench']) .article-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42rem) minmax(0, 1fr); padding: clamp(2rem, 5vw, 5rem) var(--pad) 2rem; }
-:root:not([data-view='bench']) :is(.article-page article, .body) { display: contents; }
-:root:not([data-view='bench']) .article-page aside { display: none; }
-:root:not([data-view='bench']) :is(article > h1, .byline) { grid-column: 1 / -1; }
-:root:not([data-view='bench']) :is(.contents, .body > *, .post-nav) { grid-column: 2; min-width: 0; }
-:root:not([data-view='bench']) .body > :is(pre, p:has(> img)) { grid-column: 2 / 4; margin-right: clamp(0rem, 6vw, 8rem); }
-
-/* Bench view: the article beside its own signal. */
-[data-view='bench'] #progress { display: none; }
-[data-view='bench'] .article-page { display: grid; grid-template-columns: 15rem minmax(0, 46rem); justify-content: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(1.5rem, 4vw, 3.5rem) var(--pad); }
-[data-view='bench'] .article-page article > h1 { font-size: clamp(2.2rem, 4.8vw, 4rem); }
-[data-view='bench'] .article-page aside { position: sticky; top: 1rem; align-self: start; height: calc(100vh - 2rem); }
+/* An article sits beside its own signal. */
+.article-page { display: grid; grid-template-columns: 15rem minmax(0, 46rem); justify-content: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(1.5rem, 4vw, 3.5rem) var(--pad); }
+.article-page article > h1 { font-size: clamp(2.2rem, 4.8vw, 4rem); }
+.article-page aside { position: sticky; top: 1rem; align-self: start; height: calc(100vh - 2rem); }
 #article-map { width: 100%; height: 100%; cursor: pointer; }
 #article-map .wave { stroke: var(--accent); }
 #article-map text { font-size: 14px; }
 #article-map .on { fill: var(--ink); font-weight: 700; }
 
-@media (min-width: 901px) { [data-view='bench'] .contents { display: none; } }
+@media (min-width: 901px) { .contents { display: none; } }
 @media (max-width: 900px) {
-  :root:not([data-view='bench']) .article-page { grid-template-columns: minmax(0, 1fr); }
-  :root:not([data-view='bench']) :is(article > h1, .byline, .contents, .post-nav, .body > *, .body > pre, .body > p:has(> img)) { grid-column: 1; margin-right: 0; }
-  [data-view='bench'] .article-page { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  [data-view='bench'] .article-page aside { z-index: 3; top: 0; height: 3.5rem; margin-inline: calc(-1 * var(--pad)); border-bottom: 1px solid var(--line); background: var(--bg); }
+  .article-page { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .article-page aside { z-index: 3; top: 0; height: 3.5rem; margin-inline: calc(-1 * var(--pad)); border-bottom: 1px solid var(--line); background: var(--bg); }
 }
 @media (max-width: 700px) {
   .site-header { flex-wrap: wrap; }

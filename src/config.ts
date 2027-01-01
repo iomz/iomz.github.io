@@ -1,5 +1,5 @@
 export const site = {
-  title: 'iomz.github.io',
+  title: 'Surfacing',
   description: 'Notes on software, systems, hardware, and ongoing work by Iori Mizutani.',
   author: {
     name: 'Iori Mizutani',

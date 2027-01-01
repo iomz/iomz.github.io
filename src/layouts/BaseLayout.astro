@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { title, description = site.description, lang = 'en', image, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} | ${site.title}` : site.title;
+const pageTitle = title ? `${title} | ${site.title}` : `${site.title} | ${site.author.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -48,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header inset">
-      <a class="site-name" href="/">iomz</a>
+      <a class="site-name" href="/">{site.title}</a>
       <nav aria-label="Primary navigation">
         <ul role="list">
           {navigation.map((item) => (
@@ -56,14 +56,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           ))}
         </ul>
       </nav>
-      <div class="view-switch" role="group" aria-label="View">
-        <button type="button" data-set-view="signal" aria-pressed="true">Signal</button>
-        <button type="button" data-set-view="bench" aria-pressed="false">Bench</button>
-      </div>
+      <slot name="controls" />
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer inset">
-      <p>© {new Date().getUTCFullYear()} {site.author.name}</p>
+      <p>© {new Date().getUTCFullYear()} <a href="https://github.com/iomz" rel="me">{site.author.name}</a></p>
       <div>
         <button type="button" data-toggle-theme>Light theme</button>
         <a href="/feed.xml">RSS</a>

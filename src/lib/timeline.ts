@@ -22,9 +22,7 @@ export interface TimelineEvent {
 
 type Draft = Omit<TimelineEvent, 'weight' | 'start'> & { start?: number; size: number };
 
-const aliases: Record<string, string> = { Supvervision: 'Supervision' };
-
-function channelOf(kind: string): number {
+export function channelOf(kind: string): number {
   const index = channels.findIndex((channel) => (channel.kinds as readonly string[]).includes(kind));
   if (index < 0) throw new Error(`Timeline kind "${kind}" belongs to no channel. Add it to channels in src/config.ts.`);
   return index;
@@ -63,7 +61,7 @@ function parseWorks(markdown: string): Draft[] {
     if (!year) continue;
     const entry = line.match(/^\[([^\]]+)\]\s+(.*)$/);
     if (entry) {
-      const kind = aliases[entry[1]] ?? entry[1];
+      const kind = entry[1];
       const text = toPlainText(entry[2]);
       const quoted = text.match(/^"(.+?)"\s*(?:at|in)?\s*(.*)$/);
       const ownUrl = entry[2].match(/^\*\*"\[/) ? firstUrl(entry[2]) : undefined;

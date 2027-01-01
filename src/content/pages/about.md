@@ -5,25 +5,27 @@ toc: true
 toc_sticky: true
 ---
 
-Friction Engineering / Developer Infrastructure
-
 <!--
 * [Google Scholar](https://scholar.google.com/citations?user=ugCYbk4AAAAJ)
 * [DBLP](https://dblp.org/pid/195/7887.html)
 -->
 
-- [Curriculum Vitae \[pdf\]](https://www.sazanka.io/assets/pdf/Iori_Mizutani-Curriculum_Vitae-current.pdf)
+[Curriculum Vitae \[pdf\]](https://www.sazanka.io/assets/pdf/Iori_Mizutani-Curriculum_Vitae-current.pdf)
 
 I enjoy understanding complex systems and turning that knowledge into practical software, infrastructure, and educational tools.
-My interests span developer infrastructure, distributed cyber-physical systems, industrial automation, and open-source software.
+My interests span developer infrastructure, software for the physical world, industrial automation, and open-source software.
 I am a Senior Research Fellow at Keio Research Institute at SFC and a technical consultant at GS1 Japan.
+Most of what I build starts with *friction*: the gap between how something works and how I wish it did.
+Then I need to know why.
+This site is where some of that surfaces.
 
 <!--
 From October 2018 to January 2024, I was a research associate and founding member of the Institute of Computer Science at the University of St.Gallen.
 During that period, I completed doctoral coursework in computer science before withdrawing in January 2024 and represented the first generation of doctoral students at the School of Computer Science -- you can see my appearance in the [program page](https://www.sazanka.io/assets/img/iomz-on-program.png) :-D
 -->
 
-I like (hoppy and hazy) beers (see my [Untapped](https://untappd.com/user/iomz), sauna, swimming, and [Onewheeling](https://www.youtube.com/playlist?list=PLAMNR9coa6gj50qeclfkDK9nPA9OH6dEg).
+I like hoppy and hazy beers (see my [Untappd](https://untappd.com/user/iomz)), saunas, swimming, long walks, and cycling.
+I used to ride a [Onewheel](https://www.youtube.com/playlist?list=PLAMNR9coa6gj50qeclfkDK9nPA9OH6dEg), and I am relearning snowboarding.
 
 # Past Works
 
@@ -102,7 +104,7 @@ I like (hoppy and hazy) beers (see my [Untapped](https://untappd.com/user/iomz),
 
 - [Demo on YouTube](https://youtu.be/Z-kUAvIKedY)
 
-[Supvervision] **Haruka Kuji** (Keio University) "_Maximum Liklihood Estimation of RF Tag Localization with Mechanically Controlled Antenna_" (Bachelor's Thesis)
+[Supervision] **Haruka Kuji** (Keio University) "_Maximum Liklihood Estimation of RF Tag Localization with Mechanically Controlled Antenna_" (Bachelor's Thesis)
 
 - Selected as the [Outstanding Graduation Project of Academic Year 2016](https://www.sfc.keio.ac.jp/doc/sotsupuro2011-2020.pdf) in Keio University
 - [Link to the thesis (in Japanese)](https://web.sfc.wide.ad.jp/~haruka/b_thesis.pdf)

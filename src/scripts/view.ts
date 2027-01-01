@@ -20,7 +20,6 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-set-vie
   button.addEventListener('click', () => {
     const view: View = button.dataset.setView === 'bench' ? 'bench' : 'signal';
     if (view === getView()) return;
-    document.dispatchEvent(new CustomEvent('view:before'));
     root.dataset.view = view;
     remember('view', view);
     syncButtons();
