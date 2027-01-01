@@ -16,7 +16,7 @@ Friction Engineering / Developer Infrastructure
 
 I enjoy understanding complex systems and turning that knowledge into practical software, infrastructure, and educational tools.
 My interests span developer infrastructure, distributed cyber-physical systems, industrial automation, and open-source software.
-I will join Keio Research Institute at SFC as a Senior Research Fellow in September 2026.
+I am a Senior Research Fellow at Keio Research Institute at SFC.
 
 <!--
 From October 2018 to January 2024, I was a research associate and founding member of the Institute of Computer Science at the University of St.Gallen.
