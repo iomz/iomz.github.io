@@ -1,6 +1,7 @@
 const body = document.querySelector<HTMLElement>('.body')!;
 const map = document.querySelector<SVGSVGElement>('#article-map')!;
-const headings = [...body.querySelectorAll<HTMLElement>(`h${body.dataset.top}`)];
+const links = [...document.querySelectorAll<HTMLAnchorElement>('.map-links a')];
+const headings = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
 
 const box = () => {
   const children = [...body.children].map((child) => child.getBoundingClientRect());
@@ -50,24 +51,18 @@ function drawMap() {
   const offsets = headings.map((heading) => heading.getBoundingClientRect().top - top);
   const active = offsets.findLastIndex((offset) => offset <= now + 4);
   let previous = -Infinity;
-  headings.forEach((heading, index) => {
-    const y = Math.max(at(offsets[index]) + 5, previous + 21);
-    if (y > height) return;
+  links.forEach((link, index) => {
+    const y = Math.max(at(offsets[index]), previous + 21);
+    link.hidden = y + 5 > height;
+    link.style.top = `${Math.min(y - 10, height - 20)}px`;
+    if (index === active) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
     previous = y;
-    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    const text = heading.textContent ?? '';
-    label.textContent = text.length > 24 ? `${text.slice(0, 23)}…` : text;
-    label.setAttribute('x', '58');
-    label.setAttribute('y', String(y));
-    label.dataset.heading = String(index);
-    label.classList.toggle('on', index === active);
-    map.append(label);
   });
+  links[0]?.parentElement?.classList.add('placed');
 }
 
 map.addEventListener('click', (event) => {
-  const heading = (event.target as Element).closest<SVGTextElement>('[data-heading]')?.dataset.heading;
-  if (heading) return headings[Number(heading)].scrollIntoView();
   const rect = map.getBoundingClientRect();
   jumpTo(rect.width > rect.height ? (event.clientX - rect.left) / rect.width : (event.clientY - rect.top - 8) / (rect.height - 16));
 });

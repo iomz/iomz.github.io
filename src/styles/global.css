@@ -138,11 +138,15 @@ svg .f0 { fill: var(--c0); } svg .f1 { fill: var(--c1); } svg .f2 { fill: var(--
 .article-page aside { position: sticky; top: 1rem; align-self: start; height: calc(100vh - 2rem); }
 #article-map { width: 100%; height: 100%; cursor: pointer; }
 #article-map .wave { stroke: var(--accent); }
-#article-map text { font-size: 14px; }
-#article-map .on { fill: var(--ink); font-weight: 700; }
+.map-links a { display: block; overflow: hidden; max-width: 11.25rem; color: var(--muted); font-size: 14px; line-height: 20px; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.map-links.placed a { position: absolute; left: 58px; }
+.map-links a[hidden] { display: none; }
+.map-links a:is(:hover, [aria-current]) { color: var(--ink); }
+.map-links a[aria-current] { font-weight: 700; }
 
 @media (min-width: 901px) { .contents { display: none; } }
 @media (max-width: 900px) {
+  .map-links { display: none; }
   .article-page { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .article-page aside { z-index: 3; top: 0; height: 3.5rem; margin-inline: calc(-1 * var(--pad)); border-bottom: 1px solid var(--line); background: var(--bg); }
 }
