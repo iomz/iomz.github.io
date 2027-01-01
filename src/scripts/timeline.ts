@@ -169,7 +169,7 @@ function selectNearest(pointer: PointerEvent) {
   events.forEach((event, candidate) => {
     const along = vertical ? outside(y, event.y, event.y2) : outside(x, event.x, event.x2);
     const across = Math.abs(vertical ? x - event.x : y - event.y);
-    const distance = getView() === 'signal' ? Math.abs(event.x - x) : vertical ? along * 0.7 + Math.max(0, across - 8) : along + across * 0.7;
+    const distance = getView() === 'signal' ? Math.abs(event.x - x) : vertical ? along * 0.7 + across : along + across * 0.7;
     if (distance < best) { best = distance; index = candidate; }
   });
   select(index);
@@ -185,6 +185,18 @@ svg.addEventListener('keydown', (event) => {
   event.preventDefault();
   select(target);
 });
-document.addEventListener('view:change', draw);
+/** Keeps the keyboard order in step with the visual order, which CSS sets before this runs. */
+function placeChart() {
+  const chart = svg.closest('.chart')!;
+  const intro = document.querySelector('.intro')!;
+  if (getView() === 'bench') intro.before(chart);
+  else intro.after(chart);
+}
+
+document.addEventListener('view:change', () => {
+  placeChart();
+  draw();
+});
 new ResizeObserver(draw).observe(svg);
+placeChart();
 draw();
