@@ -39,13 +39,14 @@ function toYears(date: Date): number {
 function toPlainText(markdown: string): string {
   return markdown
     .replace(/\\([^\w\s])/g, '$1')
-    .replace(/\[((?:[^[\]]|\[[^\]]*\])+)\]\([^)]*\)/g, '$1')
+    .replace(/\[((?:[^[\]]|\[[^\]]*\])+)\]\((?:[^()]|\([^()]*\))*\)/g, '$1')
     .replace(/\s*\[pdf\]/g, '')
     .replace(/[*_]/g, '')
     .trim();
 }
 
-const firstUrl = (markdown: string) => markdown.match(/\]\((https?:[^)]+)\)/)?.[1];
+/** Allows one level of parentheses inside the URL. */
+const firstUrl = (markdown: string) => markdown.match(/\]\((https?:(?:[^()\s]|\([^()\s]*\))+)\)/)?.[1];
 
 /** Reads `[Kind] **"Title"** at Venue` entries below `## YYYY` headings, with optional material lists. */
 function parseWorks(markdown: string): Draft[] {
@@ -60,7 +61,7 @@ function parseWorks(markdown: string): Draft[] {
       continue;
     }
     if (!year) continue;
-    const entry = line.match(/^\[([A-Za-z]+)\]\s+(.*)$/);
+    const entry = line.match(/^\[([^\]]+)\]\s+(.*)$/);
     if (entry) {
       const kind = aliases[entry[1]] ?? entry[1];
       const text = toPlainText(entry[2]);
