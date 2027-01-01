@@ -63,11 +63,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer inset">
-      <p lang="ja">{site.author.bio}</p>
+      <p>© {new Date().getUTCFullYear()} {site.author.name}</p>
       <div>
         <button type="button" data-toggle-theme>Light theme</button>
         <a href="/feed.xml">RSS</a>
-        <span>© {new Date().getUTCFullYear()} {site.author.name}</span>
       </div>
     </footer>
     <script>import '../scripts/view';</script>

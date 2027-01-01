@@ -4,7 +4,6 @@ export const site = {
   author: {
     name: 'Iori Mizutani',
     avatar: '/avatar.webp',
-    bio: '毎日たのしく',
   },
   question: 'Why is this harder than it needs to be?',
   intro: 'I enjoy understanding complex systems and turning that knowledge into practical software, infrastructure, and educational tools.',
@@ -27,12 +26,13 @@ export const navigation = [
 /**
  * Timeline channels, in display order.
  * `kinds` are the bracketed labels used in src/content/pages/about.md, such as `[Talk]`.
+ * Research is my own work. Advising is helping other people with theirs.
  * The build fails on a label that no channel lists.
  */
 export const channels = [
   { label: 'Writing', short: 'Writing', wave: 'spike', kinds: ['Post'] },
-  { label: 'Talks and demos', short: 'Talks', wave: 'burst', kinds: ['Talk', 'Demo'] },
+  { label: 'Presentations', short: 'Pres.', wave: 'burst', kinds: ['Talk', 'Demo'] },
   { label: 'Research', short: 'Res.', wave: 'decay', kinds: ['Project', 'Paper', 'Thesis', 'Defense'] },
-  { label: 'Education', short: 'Edu.', wave: 'swell', kinds: ['Supervision', 'Workshop', 'Lecture', 'Course', 'Mentoring'] },
+  { label: 'Advising', short: 'Adv.', wave: 'swell', kinds: ['Supervision', 'Workshop', 'Lecture', 'Course', 'Mentoring', 'Consulting'] },
   { label: 'Code', short: 'Code', wave: 'bar', kinds: ['Code'] },
 ] as const;
