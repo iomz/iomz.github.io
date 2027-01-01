@@ -10,10 +10,8 @@ toc_sticky: true
 * [DBLP](https://dblp.org/pid/195/7887.html)
 -->
 
-- [Curriculum Vitae \[pdf\]](https://www.sazanka.io/assets/pdf/Iori_Mizutani-Curriculum_Vitae-current.pdf)
-
 I enjoy understanding complex systems and turning that knowledge into practical software, infrastructure, and educational tools.
-My interests span developer infrastructure, distributed cyber-physical systems, industrial automation, and open-source software.
+My interests span developer infrastructure, software for the physical world, industrial automation, and open-source software.
 I am a Senior Research Fellow at Keio Research Institute at SFC and a technical consultant at GS1 Japan.
 Most of what I build starts with *friction*: the gap between how something works and how I wish it did.
 Then I need to know why.
