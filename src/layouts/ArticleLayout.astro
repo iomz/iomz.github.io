@@ -16,12 +16,20 @@ const shallowest = Math.min(...headings.map((heading) => heading.depth), 6);
 const top = headings.filter((heading) => heading.depth === shallowest).length === 1 && headings.length > 1
   ? Math.min(...headings.map((heading) => heading.depth).filter((depth) => depth > shallowest))
   : shallowest;
+const sections = headings.filter((heading) => heading.depth === top);
 const contents = headings.filter((heading) => heading.depth <= top + 1);
 ---
 
 <BaseLayout title={title} description={description} lang={lang}>
   <div class="article-page">
-    <aside aria-hidden="true"><svg id="article-map"></svg></aside>
+    <aside>
+      <svg id="article-map" aria-hidden="true"></svg>
+      {sections.length > 0 && (
+        <nav class="map-links" aria-label="Sections" lang="en">
+          {sections.map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}
+        </nav>
+      )}
+    </aside>
     <article>
       <h1>{title}</h1>
       <div class="byline" lang="en">
