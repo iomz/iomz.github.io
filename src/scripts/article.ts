@@ -1,8 +1,5 @@
-import { getView } from './view';
-
 const body = document.querySelector<HTMLElement>('.body')!;
 const map = document.querySelector<SVGSVGElement>('#article-map')!;
-const bar = document.querySelector<HTMLElement>('#progress')!;
 const headings = [...body.querySelectorAll<HTMLElement>(`h${body.dataset.top}`)];
 
 const box = () => {
@@ -23,10 +20,14 @@ const sigmoid = (value: number) => 1 / (1 + Math.exp(-value));
 
 function level(node: Element): number {
   if (node.matches('pre') || node.querySelector('pre')) return 1;
+  if (node.querySelector('.badge')) return 0.7;
   return node.matches('img') || node.querySelector('img') ? 0.5 : 0;
 }
 
-/** Draws the article as a signal: high where there is code, halfway where there are images. */
+/**
+ * Draws the article as a signal: high where there is code, halfway where there are images.
+ * Each badged entry on the About page is a pulse of its own.
+ */
 function drawMap() {
   const { clientWidth: width, clientHeight: height } = map;
   if (!width) return;
@@ -66,11 +67,6 @@ function drawMap() {
   });
 }
 
-function update() {
-  if (getView() === 'bench') drawMap();
-  else bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
-}
-
 map.addEventListener('click', (event) => {
   const heading = (event.target as Element).closest<SVGTextElement>('[data-heading]')?.dataset.heading;
   if (heading) return headings[Number(heading)].scrollIntoView();
@@ -78,13 +74,6 @@ map.addEventListener('click', (event) => {
   jumpTo(rect.width > rect.height ? (event.clientX - rect.left) / rect.width : (event.clientY - rect.top - 8) / (rect.height - 16));
 });
 
-let place = 0;
-document.addEventListener('view:before', () => { place = progress(); });
-document.addEventListener('view:change', () => {
-  if (place > 0) jumpTo(place);
-  update();
-});
-addEventListener('scroll', update, { passive: true });
-// The body has no box of its own in the signal view, so watch the page.
-new ResizeObserver(update).observe(document.body);
-update();
+addEventListener('scroll', drawMap, { passive: true });
+new ResizeObserver(drawMap).observe(document.body);
+drawMap();

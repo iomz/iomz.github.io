@@ -1,5 +1,6 @@
 export const site = {
-  title: 'iomz.github.io',
+  title: 'iomz',
+  field: 'Friction Engineering',
   description: 'Notes on software, systems, hardware, and ongoing work by Iori Mizutani.',
   author: {
     name: 'Iori Mizutani',

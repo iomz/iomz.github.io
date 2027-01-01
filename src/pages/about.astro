@@ -1,12 +1,18 @@
 ---
 import { getEntry, render } from 'astro:content';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { channelOf } from '../lib/timeline';
 
 const page = await getEntry('pages', 'about');
-if (!page) throw new Error('Missing pages/about.md');
-const { Content, headings } = await render(page);
+if (!page?.rendered) throw new Error('Missing pages/about.md');
+const { headings } = await render(page);
+// Entries start with a label such as `[Talk]`. Show it as a badge in its timeline channel color.
+const html = page.rendered.html.replace(
+  /<p>\[([^\]<]+)\]\s+/g,
+  (_, kind: string) => `<p><span class="badge f${channelOf(kind)}">${kind}</span> `,
+);
 ---
 
 <ArticleLayout title="About" lang={page.data.locale ?? 'en'} headings={headings}>
-  <Content />
+  <Fragment set:html={html} />
 </ArticleLayout>

@@ -102,7 +102,7 @@ I like (hoppy and hazy) beers (see my [Untapped](https://untappd.com/user/iomz),
 
 - [Demo on YouTube](https://youtu.be/Z-kUAvIKedY)
 
-[Supvervision] **Haruka Kuji** (Keio University) "_Maximum Liklihood Estimation of RF Tag Localization with Mechanically Controlled Antenna_" (Bachelor's Thesis)
+[Supervision] **Haruka Kuji** (Keio University) "_Maximum Liklihood Estimation of RF Tag Localization with Mechanically Controlled Antenna_" (Bachelor's Thesis)
 
 - Selected as the [Outstanding Graduation Project of Academic Year 2016](https://www.sfc.keio.ac.jp/doc/sotsupuro2011-2020.pdf) in Keio University
 - [Link to the thesis (in Japanese)](https://web.sfc.wide.ad.jp/~haruka/b_thesis.pdf)
