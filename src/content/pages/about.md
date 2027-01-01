@@ -5,8 +5,6 @@ toc: true
 toc_sticky: true
 ---
 
-Friction Engineering / Developer Infrastructure
-
 <!--
 * [Google Scholar](https://scholar.google.com/citations?user=ugCYbk4AAAAJ)
 * [DBLP](https://dblp.org/pid/195/7887.html)
@@ -17,6 +15,8 @@ Friction Engineering / Developer Infrastructure
 I enjoy understanding complex systems and turning that knowledge into practical software, infrastructure, and educational tools.
 My interests span developer infrastructure, distributed cyber-physical systems, industrial automation, and open-source software.
 I am a Senior Research Fellow at Keio Research Institute at SFC and a technical consultant at GS1 Japan.
+Most of what I make starts with a small annoyance and the need to know why it works that way.
+This site is where some of that surfaces.
 
 <!--
 From October 2018 to January 2024, I was a research associate and founding member of the Institute of Computer Science at the University of St.Gallen.
