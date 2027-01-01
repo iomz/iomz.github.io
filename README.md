@@ -52,7 +52,7 @@ For example, `2026-08-19-example.md` builds as `/posts/example/`.
 The home page timeline combines three sources:
 
 - Posts, from `src/content/posts/`.
-- Talks, research and education, read from the year sections in `src/content/pages/about.md`.
+- Presentations, research and advising, read from the year sections in `src/content/pages/about.md`.
 - Code, from the snapshot in `src/data/repos.json`.
 
 Add a work below its `## YYYY` heading, with a label such as `[Talk]`, `[Paper]` or `[Lecture]`:
