@@ -45,7 +45,6 @@ svg .f0 { fill: var(--c0); } svg .f1 { fill: var(--c1); } svg .f2 { fill: var(--
 .site-header { display: flex; align-items: center; gap: 1.3rem; padding-block: 1.1rem; }
 .site-header a { font-weight: 700; text-decoration: none; }
 .site-name { font-size: 1.25rem; }
-.site-name span { margin-left: 0.35rem; color: var(--muted); font-size: 1rem; font-weight: 400; }
 .site-header nav { margin-left: auto; }
 .site-header ul { display: flex; gap: 1.3rem; }
 .site-header [aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
@@ -149,7 +148,6 @@ svg .f0 { fill: var(--c0); } svg .f1 { fill: var(--c1); } svg .f2 { fill: var(--
 }
 @media (max-width: 700px) {
   .site-header { flex-wrap: wrap; }
-  .site-name span { display: none; }
   .view-switch { width: 100%; }
   .view-switch button { flex: 1; min-height: 2.6rem; }
   .intro, .year, .year li, .post-nav { grid-template-columns: minmax(0, 1fr); }

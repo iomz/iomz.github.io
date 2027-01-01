@@ -20,13 +20,11 @@ const sigmoid = (value: number) => 1 / (1 + Math.exp(-value));
 
 function level(node: Element): number {
   if (node.matches('pre') || node.querySelector('pre')) return 1;
-  if (node.querySelector('.badge')) return 0.7;
   return node.matches('img') || node.querySelector('img') ? 0.5 : 0;
 }
 
 /**
  * Draws the article as a signal: high where there is code, halfway where there are images.
- * Each badged entry on the About page is a pulse of its own.
  */
 function drawMap() {
   const { clientWidth: width, clientHeight: height } = map;
